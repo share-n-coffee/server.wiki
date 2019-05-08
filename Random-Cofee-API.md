@@ -2,6 +2,11 @@
 
 > This page contains information about Random Coffee API usage
 
+- [GET INFO ABOUT USER](#get-info-about-user)
+- [GET ALL EVENTS](#get-all-events)
+- [GET INFO ABOUT ONE EVENT](#get-info-about-one-event)
+- [SET USER DEPARTMENT](#set-user-department)
+
 #
 
 ## GET INFO ABOUT USER
