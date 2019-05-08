@@ -5,14 +5,14 @@
 #
 
 ## GET INFO ABOUT USER
+
+> **user_telegram_id** – Telegram идентификатор пользователя
+
 ```properties
 GET /api/users/{user_telegram_ID}
 ```
 
 ### RESPONSE CLASS (STATUS 200)
-
-> При успешном обновлении данных возвращается объект с данными пользователя
-
 ```json
 {
   "id_telegram": "541419431",
@@ -40,7 +40,44 @@ GET /api/users/{user_telegram_ID}
 
 #
 
-## GET INFO ABOUT EVENT
+## GET ALL EVENTS
+
+> Возвращает все события из БД в виде массива
+
+```properties
+GET /api/events/
+```
+
+### RESPONSE CLASS (STATUS 200)
+```json
+[
+  {
+    "_id": "5cd17bb3892885c8f3000509",
+    "id": 1,
+    "title": "Kaya University",
+    "description": "Praesent blandit. Nam nulla. Integer pede justo, lacinia eget, tincidunt eget, tempus vel, pede.\n\nMorbi porttitor lorem id ligula. Suspendisse ornare consequat lectus. In est risus, auctor sed, tristique in, tempus sit amet, sem.",
+    "location": "7.1854773, 1.9979411",
+    "type": "amet",
+    "created": "2019-05-07T14:31:15.569Z"
+  },
+  {
+    ...
+  },
+  {
+    ...
+  },
+  {
+    ...
+  }
+]
+```
+
+#
+
+## GET INFO ABOUT ONE EVENT
+
+> **event_id** – *_id* идентификатор события из mongodb
+
 ```properties
 GET /api/events/{event_id}
 ```
@@ -64,6 +101,10 @@ GET /api/events/{event_id}
 ## SET USER DEPARTMENT
 
 > При первом входе пользователя в аккаунт, отправляем запрос с выбранным отделом
+
+> **user_telegram_id** – Telegram идентификатор пользователя
+
+> **department_id** – *_id* идентификатор отдела из mongodb
 
 ```properties
 POST /api/users/{user_telegram_ID}/{department_id}
