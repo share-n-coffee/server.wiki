@@ -112,7 +112,7 @@ GET /api/events/{event_id}
 > **department_id** – *_id* идентификатор отдела из mongodb
 
 ```properties
-POST /api/users/{user_telegram_ID}/{department_id}
+PUT /api/users/{user_telegram_ID}/{department_id}
 ```
 
 ### RESPONSE CLASS (STATUS 200)
