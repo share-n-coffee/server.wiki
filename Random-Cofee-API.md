@@ -4,7 +4,7 @@
 
 - USERS
   - [GET info about User](#get-info-about-user)
-  - [SET user Department](#set-user-department)
+  - [PUT user Department](#put-user-department)
 - EVENTS
   - [GET all Events](#get-all-events)
   - [GET info about one Event](#get-info-about-one-event)
@@ -139,7 +139,7 @@ GET /api/departments/
 
 #
 
-## SET USER DEPARTMENT
+## PUT USER DEPARTMENT
 
 > При первом входе пользователя в аккаунт, отправляем запрос с выбранным отделом
 
