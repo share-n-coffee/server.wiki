@@ -2,10 +2,14 @@
 
 > This page contains information about Random Coffee API usage
 
-- [GET INFO ABOUT USER](#get-info-about-user)
-- [GET ALL EVENTS](#get-all-events)
-- [GET INFO ABOUT ONE EVENT](#get-info-about-one-event)
-- [SET USER DEPARTMENT](#set-user-department)
+- USERS
+  - [GET info about User](#get-info-about-user)
+  - [SET user Department](#set-user-department)
+- EVENTS
+  - [GET all Events](#get-all-events)
+  - [GET info about one Event](#get-info-about-one-event)
+- Departments
+  - [GET all departments](#get-all-departments)
 
 #
 
@@ -102,6 +106,38 @@ GET /api/events/{event_id}
 
 #
 
+
+## GET ALL DEPARTMENTS
+
+> Возвращает все отделы из БД в виде массива
+
+```properties
+GET /api/departments/
+```
+
+### RESPONSE CLASS (STATUS 200)
+```json
+[
+  {
+    "_id": "5cd1795af34ec4fa8e2bd3ab",
+    "id": 42,
+    "title": "Accounts",
+    "description": "Qui sed consequat, pork loin deserunt boudin nulla proident.  Incididunt velit bacon ad, strip steak capicola venison consectetur magna aute flank esse laboris.  Shoulder ground round doner boudin.  Quis sed nostrud, hamburger chicken magna duis boudin et aliquip corned beef buffalo turkey leberkas nulla.  Tenderloin tongue nisi eu ham hock.",
+    "created": "2019-05-07T12:24:17.266Z"
+  },
+  {
+    ...
+  },
+  {
+    ...
+  },
+  {
+    ...
+  }
+]
+```
+
+#
 
 ## SET USER DEPARTMENT
 
