@@ -3,6 +3,7 @@
 > This page contains information about Random Coffee API usage
 
 - USERS
+  - [GET all Users](#get-all-users)
   - [GET info about User](#get-info-about-user)
   - [PUT user Department](#put-user-department)
 - EVENTS
@@ -10,6 +11,8 @@
   - [GET info about one Event](#get-info-about-one-event)
 - Departments
   - [GET all departments](#get-all-departments)
+- Admin
+  - [ADMIN LOGIN](#admin-login)
 
 #
 
@@ -45,6 +48,50 @@ GET /api/users/{user_telegram_ID}
     "password": null
   }
 }
+```
+
+#
+
+## GET ALL USERS
+
+> Возвращает всех юзеров в виде массива объектов
+
+```properties
+GET /api/users/
+```
+
+### RESPONSE CLASS (STATUS 200)
+```json
+[
+  {
+    "id_telegram": "541419431",
+    "avatar": "https://randomuser.me/api/portraits/men/16.jpg",
+    "first_name": "hugh",
+    "last_name": "gonzales",
+    "username": "smallmeercat345",
+    "department": null,
+    "isBanned": false,
+    "events": [],
+    "birthday": "1965-07-24T00:48:01Z",
+    "gender": "male",
+    "created": "2019-05-07T12:26:19.895Z",
+    "logs": {
+      "acceptedEvents": [],
+      "visitedEvents": [],
+      "bans": []
+    },
+    "admin": {
+      "isAdmin": false,
+      "password": null
+    }
+  },
+  {
+    ...
+  },
+  {
+    ...
+  }
+]
 ```
 
 #
@@ -174,5 +221,45 @@ PUT /api/users/{user_telegram_ID}/{department_id}
     "isAdmin": false,
     "password": null
   }
+}
+```
+
+
+
+## ADMIN LOGIN
+
+> При входе админа в аккаунт отправляем логин и пароль, а также добавляем header к запросу:
+
+```properties
+POST /api/auth/admin
+{
+    "Content-Type": "application/json"
+},
+{
+	"username":"sadtiger481",
+	"password":"tiger"
+}
+```
+
+### RESPONSE (STATUS 200)
+
+> При успешной аутентификации возвращается токен:
+
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNWNkMTc1YWM0NGMyOWY2YmM3ZGJjMGExIn0sImlhdCI6MTU1NzI3NzUyMSwiZXhwIjoxNTU3MjgxMTIxfQ.g2LVARhT6k36XzUej0A6jNolneSjj3yq6lWW7IRNgzw"
+}
+```
+#
+
+
+## GET ADMIN INFO AND RIGHTS
+
+> После получения токена добавляем его в header к запросу для получения информации админа: 
+
+```properties
+GET /api/auth/admin
+{
+  "x-auth-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNWNkMTc1YWM0NGMyOWY2YmM3ZGJjMGExIn0sImlhdCI6MTU1NzI3NzUyMSwiZXhwIjoxNTU3MjgxMTIxfQ.g2LVARhT6k36XzUej0A6jNolneSjj3yq6lWW7IRNgzw"
 }
 ```
