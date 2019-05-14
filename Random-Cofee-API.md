@@ -112,7 +112,7 @@ GET /api/events/
     "id": 1,
     "title": "Kaya University",
     "description": "Praesent blandit. Nam nulla. Integer pede justo, lacinia eget, tincidunt eget, tempus vel, pede.\n\nMorbi porttitor lorem id ligula. Suspendisse ornare consequat lectus. In est risus, auctor sed, tristique in, tempus sit amet, sem.",
-    "location": "7.1854773, 1.9979411",
+    "location": ["7.1854773, 1.9979411"],
     "type": "amet",
     "created": "2019-05-07T14:31:15.569Z"
   },
@@ -145,7 +145,7 @@ GET /api/events/{event_id}
   "id": 1,
   "title": "Kaya University",
   "description": "Praesent blandit. Nam nulla. Integer pede justo, lacinia eget, tincidunt eget, tempus vel, pede.\n\nMorbi porttitor lorem id ligula. Suspendisse ornare consequat lectus. In est risus, auctor sed, tristique in, tempus sit amet, sem.",
-  "location": "7.1854773, 1.9979411",
+  "location": ["7.1854773, 1.9979411"],
   "type": "amet",
   "created": "2019-05-07T14:31:15.569Z"
 }
